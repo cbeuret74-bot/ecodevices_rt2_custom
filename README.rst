@@ -167,7 +167,7 @@ Full Example
 Credits
 -------
 
-| This work is inspired by the work of `Aohzan ipx800`_.
+| This work is inspired by the work of `Aohzan ipx800`_ and `Pcourbin ecodevice_rt2`_.
 | This repo structure was inspired by `oncleben31/cookiecutter-homeassistant-custom-component`_ project template created with Cookiecutter_.
 
 .. _`GCE Ecodevices RT2`: http://gce-electronics.com/fr/home/1345-suivi-consommation-ecodevices-rt2-3760309690049.html
@@ -178,6 +178,7 @@ Credits
 .. _`pyecodevices_rt2`: https://github.com/pcourbin/pyecodevices_rt2
 .. _`Aohzan ecodevices`: https://github.com/Aohzan/ecodevices
 .. _`Aohzan ipx800`: https://github.com/Aohzan/ipx800
+.. _`Pcourbin ecodevice_rt2`: https://github.com/pcourbin/ecodevices_rt2
 
 .. _`Documentation`: https://pcourbin.github.io/ecodevices_rt2
 
