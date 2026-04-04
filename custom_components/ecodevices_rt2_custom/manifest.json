@@ -1,6 +1,6 @@
 {
-  "name": "GCE Ecodevices RT2",
-  "domain": "ecodevices_rt2",
+  "name": "GCE Ecodevices RT2 Custom",
+  "domain": "ecodevices_rt2_custom",
   "documentation": "https://github.com/cbeuret74-bot/ecodevices_rt2_custom",
   "issue_tracker": "https://github.com/cbeuret74-bot/ecodevices_rt2_custom/issues",
   "codeowners": [
