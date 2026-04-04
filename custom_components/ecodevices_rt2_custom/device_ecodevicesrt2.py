@@ -1,4 +1,7 @@
 from homeassistant.const import CONF_DEVICE_CLASS
+from homeassistant.const import CONF_DEVICE_GROUP
+from homeassistant.const import CONF_DEVICE_GROUP_MANUFACTURER
+from homeassistant.const import CONF_DEVICE_GROUP_MODEL
 from homeassistant.const import CONF_ICON
 from homeassistant.const import CONF_NAME
 from homeassistant.const import CONF_UNIT_OF_MEASUREMENT
@@ -51,14 +54,26 @@ class EcoDevicesRT2Device(CoordinatorEntity):
             [DOMAIN, self.ecort2.host, self._component, slugify(self._attr_name)]
         )
 
-        self._attr_device_info = {
-            "identifiers": {(DOMAIN, slugify(device_config[CONF_NAME]))},
-            "name": device_config[CONF_NAME],
-            "manufacturer": "GCE",
-            "model": "Ecodevices RT2",
-            "via_device": (DOMAIN, self.ecort2.host),
-            "configuration_url": self._configuration_url,
-        }
+        group_name = device_config.get(CONF_DEVICE_GROUP)
+        group_manufacturer = device_config.get(CONF_DEVICE_GROUP_MANUFACTURER, "GCE")
+        group_model = device_config.get(CONF_DEVICE_GROUP_MODEL, "EcoDevices RT2")
+        
+        if group_name:
+            self._attr_device_info = {
+                "identifiers": {(DOMAIN, slugify(group_name))},
+                "name": group_name,
+                "manufacturer": group_manufacturer,
+                "model": group_model,
+                "configuration_url": self._configuration_url,
+            }
+        else:
+            self._attr_device_info = {
+                "identifiers": {(DOMAIN, self.ecort2.host)},
+                "name": "EcoRT2",
+                "manufacturer": "GCE",
+                "model": "EcoDevices RT2",
+                "configuration_url": self._configuration_url,
+            }
 
     @property
     def icon(self):
