@@ -1,6 +1,6 @@
 """Constants for the GCE Ecodevices RT2 component."""
 
-DOMAIN = "ecodevices_rt2"
+DOMAIN = "ecodevices_rt2_const"
 
 CONTROLLER = "controller"
 COORDINATOR = "coordinator"
