@@ -34,6 +34,10 @@ CONF_API_OFF_GET = "api_off_get"
 CONF_API_OFF_GET_VALUE = "api_off_get_value"
 
 CONF_DEVICES = "devices"
+CONF_DEVICE_GROUP = "device_group"
+CONF_DEVICE_GROUP_MANUFACTURER = "device_group_manufacturer"
+CONF_DEVICE_GROUP_MODEL = "device_group_model"
+
 CONF_COMPONENT = "component"
 CONF_TYPE = "type"
 CONF_ID = "id"
