@@ -8,6 +8,9 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.config_entries import SOURCE_IMPORT
 from homeassistant.const import CONF_API_KEY
 from homeassistant.const import CONF_DEVICE_CLASS
+from homeassistant.const import CONF_DEVICE_GROUP
+from homeassistant.const import CONF_DEVICE_GROUP_MANUFACTURER
+from homeassistant.const import CONF_DEVICE_GROUP_MODEL
 from homeassistant.const import CONF_HOST
 from homeassistant.const import CONF_ICON
 from homeassistant.const import CONF_NAME
@@ -94,6 +97,9 @@ DEVICE_CONFIG_SCHEMA_ENTRY = vol.Schema(
         vol.Optional(CONF_ICON): cv.icon,
         vol.Optional(CONF_DEVICE_CLASS): cv.string,
         vol.Optional(CONF_STATE_CLASS): cv.string,
+        vol.Optional(CONF_DEVICE_GROUP): cv.string,
+        vol.Optional(CONF_DEVICE_GROUP_MANUFACTURER): cv.string,
+        vol.Optional(CONF_DEVICE_GROUP_MODEL): cv.string,
         vol.Optional(CONF_UNIT_OF_MEASUREMENT): cv.string,
         vol.Optional(CONF_UNIT_PRICE): cv.string,
         vol.Optional(CONF_UNIT_INDEX): cv.string,
