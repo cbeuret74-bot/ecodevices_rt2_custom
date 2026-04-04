@@ -1,10 +1,10 @@
 {
   "name": "GCE Ecodevices RT2",
   "domain": "ecodevices_rt2",
-  "documentation": "https://github.com/pcourbin/ecodevices_rt2",
-  "issue_tracker": "https://github.com/pcourbin/ecodevices_rt2/issues",
+  "documentation": "https://github.com/cbeuret74-bot/ecodevices_rt2",
+  "issue_tracker": "https://github.com/cbeuret74-bot/ecodevices_rt2/issues",
   "codeowners": [
-    "@pcourbin"
+    "@cbeuret"
   ],
   "config_flow": true,
   "requirements": [
