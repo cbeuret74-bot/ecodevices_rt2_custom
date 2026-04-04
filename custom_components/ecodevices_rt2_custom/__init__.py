@@ -8,9 +8,9 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.config_entries import SOURCE_IMPORT
 from homeassistant.const import CONF_API_KEY
 from homeassistant.const import CONF_DEVICE_CLASS
-from homeassistant.const import CONF_DEVICE_GROUP
-from homeassistant.const import CONF_DEVICE_GROUP_MANUFACTURER
-from homeassistant.const import CONF_DEVICE_GROUP_MODEL
+from .const import CONF_DEVICE_GROUP
+from .const import CONF_DEVICE_GROUP_MANUFACTURER
+from .const import CONF_DEVICE_GROUP_MODEL
 from homeassistant.const import CONF_HOST
 from homeassistant.const import CONF_ICON
 from homeassistant.const import CONF_NAME
