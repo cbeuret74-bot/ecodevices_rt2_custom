@@ -116,10 +116,10 @@ class Sensor_EcoDevicesRT2(EcoDevicesRT2Device, SensorEntity):
             # Log once at WARNING, then at DEBUG, to avoid flooding the log
             # when the RT2 does not return a key (e.g. unused post/subpost).
             if not getattr(self, "_error_logged", False):
-                    _LOGGER.warning("Device data no retrieve %s: %s", self.name, e)
-                    self._error_logged = True
+                _LOGGER.warning("Device data no retrieve %s: %s", self.name, e)
+                self._error_logged = True
             else:
-                    _LOGGER.debug("Device data no retrieve %s: %s", self.name, e)
+                _LOGGER.debug("Device data no retrieve %s: %s", self.name, e)
             self._available = False
         return self._state
 
