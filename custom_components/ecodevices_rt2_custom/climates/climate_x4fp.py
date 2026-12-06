@@ -80,7 +80,7 @@ class Climate_X4FP(EcoDevicesRT2Device, ClimateEntity):
         self.control.mode = mode
 
     @property
-    def temperature_unit(self):
+    def native_temperature_unit(self):
         """Return the unit of measurement used by the platform."""
         return UnitOfTemperature.CELSIUS
 
