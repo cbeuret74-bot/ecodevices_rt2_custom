@@ -13,6 +13,6 @@
   "dependencies": [
     "dhcp"
   ],
-  "version": "2.2.11",
+  "version": "2.2.12",
   "iot_class": "local_polling"
 }
