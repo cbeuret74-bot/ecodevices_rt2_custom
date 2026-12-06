@@ -248,6 +248,10 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
 
+    # API sensors register their own commands in the cache at creation:
+    # refresh once more so they get a value without waiting a full interval.
+    await coordinator.async_refresh()
+
     return True
 
 
