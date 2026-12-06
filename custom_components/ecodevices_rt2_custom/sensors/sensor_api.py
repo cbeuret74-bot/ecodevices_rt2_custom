@@ -27,6 +27,15 @@ class Sensor_API(Sensor_EcoDevicesRT2):
         ecort2._cached[self._get + "=" + self._get_value] = {}
 
     def get_property(self, cached_ms: int = None):
+        # The coordinator did its first refresh before this entity registered
+        # its command in the cache: nothing fetched yet, keep the current state
+        # silently instead of raising "key not in return".
+        if (
+            cached_ms is None
+            and self.ecort2._cached_ms < 0
+            and "response" not in self.ecort2._cached.get(self._get + "=" + self._get_value, {})
+        ):
+            return self._state
         value = self.ecort2.get(
             self._get, self._get_value, self._get_entry, cached_ms=cached_ms
         )
