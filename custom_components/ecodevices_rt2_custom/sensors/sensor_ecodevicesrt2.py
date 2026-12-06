@@ -8,7 +8,6 @@ from homeassistant.const import UnitOfEnergy
 from homeassistant.const import UnitOfPower
 from homeassistant.const import UnitOfTemperature
 from homeassistant.core import HomeAssistant
-from homeassistant.helpers.typing import UNDEFINED
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator
 from homeassistant.util.unit_system import METRIC_SYSTEM
 from pyecodevices_rt2 import EcoDevicesRT2
@@ -37,9 +36,9 @@ def update_unit_icon(
 ):
     if not entity._unit_of_measurement:
         entity._unit_of_measurement = default_unit
-        if device_config.get(conf_unit):
+        if conf_unit is not None and device_config.get(conf_unit):
             entity._unit_of_measurement = device_config.get(conf_unit)
-    if not entity._icon and device_config.get(conf_icon):
+    if not entity._icon and conf_icon is not None and device_config.get(conf_icon):
         entity._icon = device_config.get(conf_icon)
 
 
@@ -61,10 +60,10 @@ class Sensor_EcoDevicesRT2(EcoDevicesRT2Device, SensorEntity):
             if self._device_class in DEVICE_CLASS_UNITS:
                 default_unit = list(DEVICE_CLASS_UNITS[self._device_class])[0]
             else:
-                default_unit = UNDEFINED
+                default_unit = None
 
-            conf_unit = UNDEFINED
-            conf_icon = UNDEFINED
+            conf_unit = None
+            conf_icon = None
 
             if self._device_class == SensorDeviceClass.MONETARY:
                 default_unit = hass.config.currency
@@ -112,8 +111,15 @@ class Sensor_EcoDevicesRT2(EcoDevicesRT2Device, SensorEntity):
         try:
             self._state = self.get_property()
             self._available = True
+            self._error_logged = False
         except Exception as e:
-            _LOGGER.error("Device data no retrieve %s: %s", self.name, e)
+            # Log once at WARNING, then at DEBUG, to avoid flooding the log
+            # when the RT2 does not return a key (e.g. unused post/subpost).
+            if not getattr(self, "_error_logged", False):
+                    _LOGGER.warning("Device data no retrieve %s: %s", self.name, e)
+                    self._error_logged = True
+            else:
+                    _LOGGER.debug("Device data no retrieve %s: %s", self.name, e)
             self._available = False
         return self._state
 
